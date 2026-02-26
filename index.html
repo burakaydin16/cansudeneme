@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santral Karşılaştırma Analizörü | Avaya - Nice - Verint</title>
+    <meta name="description"
+        content="Avaya, Nice ve Verint santral verilerini karşılaştırmak için profesyonel analiz aracı.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="glass-header">
+            <h1>Santral Karşılaştırma <span>Analizörü</span></h1>
+            <p>Avaya, Nice ve Verint verilerini yükleyin ve farklılıkları anında görün.</p>
+        </header>
+
+        <section class="upload-grid">
+            <!-- Avaya Section -->
+            <div class="glass-card upload-card" id="card-avaya">
+                <div class="card-icon">A</div>
+                <h2>Avaya (TXT)</h2>
+                <div class="file-input-wrapper">
+                    <input type="file" id="file-avaya" accept=".txt">
+                    <label for="file-avaya" class="btn-secondary">Dosya Seç</label>
+                    <span class="file-name" id="name-avaya">Dosya seçilmedi</span>
+                </div>
+                <div class="status-indicator" id="status-avaya"></div>
+            </div>
+
+            <!-- Nice Section -->
+            <div class="glass-card upload-card" id="card-nice">
+                <div class="card-icon">N</div>
+                <h2>Nice (TXT)</h2>
+                <div class="file-input-wrapper">
+                    <input type="file" id="file-nice" accept=".txt">
+                    <label for="file-nice" class="btn-secondary">Dosya Seç</label>
+                    <span class="file-name" id="name-nice">Dosya seçilmedi</span>
+                </div>
+                <div class="status-indicator" id="status-nice"></div>
+            </div>
+
+            <!-- Verint Section -->
+            <div class="glass-card upload-card" id="card-verint">
+                <div class="card-icon">V</div>
+                <h2>Verint (Excel)</h2>
+                <div class="file-input-wrapper">
+                    <input type="file" id="file-verint" accept=".xls,.xlsx">
+                    <label for="file-verint" class="btn-secondary">Dosya Seç</label>
+                    <span class="file-name" id="name-verint">Dosya seçilmedi</span>
+                </div>
+                <div class="status-indicator" id="status-verint"></div>
+            </div>
+        </section>
+
+        <div class="action-bar">
+            <button id="btn-auto-load" class="btn-secondary" style="margin-right: 1rem;">Klasörden Otomatik
+                Getir</button>
+            <button id="btn-compare" class="btn-primary" disabled>Karşılaştırmayı Başlat</button>
+        </div>
+
+        <section id="results-section" class="results-container hidden">
+            <div class="glass-card results-card">
+                <div class="results-header">
+                    <h2>Karşılaştırma Sonuçları</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">Tümü</button>
+                        <button class="filter-btn" data-filter="diff">Farklar</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>Extension</th>
+                                <th>Ad Soyad (Avaya)</th>
+                                <th>Avaya</th>
+                                <th>Nice</th>
+                                <th>Verint</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                            <!-- Results will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="folder-modal" class="modal-overlay hidden">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3>Klasör Okuma Seçenekleri</h3>
+                <button id="btn-close-modal" class="btn-close">&times;</button>
+            </div>
+            <p>Lütfen bir seçenek belirleyin:</p>
+            <div class="modal-actions">
+                <button id="btn-default-folder" class="btn-primary">
+                    <span class="btn-icon">📁</span>
+                    Varsayılan Klasörden Oku
+                </button>
+                <button id="btn-custom-folder" class="btn-secondary">
+                    <span class="btn-icon">📂</span>
+                    Bilgisayardan Klasör Seç
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="folder-picker" webkitdirectory directory multiple style="display: none;">
+
+    <script type="module" src="/app.js"></script>
+</body>
+
+</html>
